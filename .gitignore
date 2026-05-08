@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+env/
+.env
+
+# Testing
+.pytest_cache/
+.coverage
+coverage/
+*.cover
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project specific
+logs/
+data/sample_*.json
+*.log
+*.tmp
+*.temp
+dist/
+build/
+*.egg-info/
+
+# Score and round metadata
+score.json
+progress.txt
+task.json
+
+# OS
+.DS_Store
+Thumbs.db

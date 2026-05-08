@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # API 服务
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: med-insurance-aligner-api
+    ports:
+      - "8000:8000"
+    volumes:
+      # 挂载数据目录，支持从宿主机传入数据文件
+      - ./data:/app/data
+      # 挂载日志目录，容器日志持久化
+      - ./logs:/app/logs
+      # 挂载数据库目录
+      - ./data:/app/data
+    environment:
+      - LOG_LEVEL=INFO
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # CLI 工具（一次性任务模式）
+  cli:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: med-insurance-aligner-cli
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./output:/app/output
+    environment:
+      - LOG_LEVEL=INFO
+      - PYTHONUNBUFFERED=1
+    entrypoint: ["python", "-m", "src.cli"]
+    # 使用示例：
+    # docker-compose run --rm cli align -i data/sample_his_drugs.json -m data/sample_medicare_drugs.json -t 0.5 -o output/result.json
